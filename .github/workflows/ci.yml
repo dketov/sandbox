@@ -14,17 +14,20 @@ jobs:
         with:
           ref: neva-main
           repository: nevaoss/chromium
-      - run: |
-          sleep 100
       - uses: cpp-linter/cpp-linter-action@v2
         id: linter
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          style: 'file'  # Use .clang-format config file
-          tidy-checks: '' # Use .clang-tidy config file
-          # only 'update' a single comment in a pull request thread.
-          thread-comments: ${{ github.event_name == 'pull_request' && 'update' }}
+          style: 'file'
+          tidy-checks: ''
+          thread-comments: update
+          lines-changed-only: true
+          ignore: 'third_party|out|build/linux/debian'
+          step-summary: true          
       - name: Fail fast?!
         if: steps.linter.outputs.checks-failed > 0
-        run: exit 1
+        run: |
+          echo "::error::clang-format found style violations in the changed lines."
+          echo "See the PR comment / step summary above for the suggested diff."
+          exit 1
