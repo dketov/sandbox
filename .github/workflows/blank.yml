@@ -1,7 +1,7 @@
 name: cpp-linter
 
 on:
-  workflow_run: 
+  workflow_dispatch: 
   pull_request:
     paths: ['**.c', '**.h', '**.cc', '**.hh']
   push:
