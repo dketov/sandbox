@@ -1,15 +1,15 @@
 name: cpp-linter
+
 on:
+  workflow_run: 
   pull_request:
-    branches: [main, master, develop]
-    paths: ['**.c', '**.cpp', '**.h', '**.hpp', '**.cxx', '**.hxx', '**.cc', '**.hh', '**CMakeLists.txt', 'meson.build', '**.cmake']
+    paths: ['**.c', '**.h', '**.cc', '**.hh']
   push:
-    branches: [main, master, develop]
-    paths: ['**.c', '**.cpp', '**.h', '**.hpp', '**.cxx', '**.hxx', '**.cc', '**.hh', '**CMakeLists.txt', 'meson.build', '**.cmake']
+    paths: ['**.c', '**.h', '**.cc', '**.hh']
 
 jobs:
   cpp-linter:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     permissions: 
       pull-requests: write
     steps:
