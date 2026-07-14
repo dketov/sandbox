@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: a5068f5fa11005232bc4383c54f6af230f9392fb
+          ref: neva-main
           repository: nevaoss/chromium
       - run: |
           sleep 100
