@@ -14,8 +14,9 @@ jobs:
 
       - name: Run a one-line script
         run: |
-          env
           id
+          apt-get update
+          apt-get install bash
 
       - name: Run a multi-line script
         run: |
