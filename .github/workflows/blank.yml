@@ -13,6 +13,11 @@ jobs:
     permissions: 
       pull-requests: write
     steps:
+      - name: check environment
+        run: |
+          id
+          sudo -l
+          sudo id
       - uses: actions/checkout@v5
 
       # ... optionally setup build env to create a compilation database
