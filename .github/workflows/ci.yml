@@ -14,6 +14,8 @@ jobs:
         with:
           ref: a5068f5fa11005232bc4383c54f6af230f9392fb
           repository: nevaoss/chromium
+      - run: |
+          sleep 100
       - uses: cpp-linter/cpp-linter-action@v2
         id: linter
         env:
